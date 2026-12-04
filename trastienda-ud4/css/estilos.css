@@ -1,4 +1,4 @@
-/* La Trastienda · Fases 1, 2 y 4: tokens, estilos base, selectores, anidamiento, tarjetas y badges */
+/* La Trastienda · Fases 1, 2, 4 y 5: tokens, tipografía, estilos base, selectores, anidamiento, tarjetas y badges */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -38,6 +38,19 @@
   --border-subtle: var(--color-neutral-500); /* 3,8:1 sobre --bg-surface, 3,5:1 sobre --bg-page */
   --brand: var(--color-primary-700);       /* 7,6:1 sobre --bg-surface */
   --brand-hover: var(--color-primary-800);
+
+  /* Tipografía */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Escala tipográfica en rem */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
 }
 
 /* ---------- Base ---------- */
@@ -49,11 +62,41 @@
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   line-height: 1.5;
   color: var(--text-main);
   background-color: var(--bg-page);
+}
+
+/* Titulares: Plus Jakarta Sans. h1 en --text-2xl en ambas páginas. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+main {
+  min-height: 100dvh;
+}
+
+/* Párrafos explicativos */
+main > p {
+  max-width: 65ch;
 }
 
 header {
@@ -66,7 +109,7 @@ header {
 
 header .marca {
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   color: var(--text-main);
   text-decoration: none;
 }
@@ -127,6 +170,7 @@ nav {
     border-radius: 0.375rem;
     text-decoration: none;
     color: var(--text-muted);
+    font-size: var(--text-sm);
 
     &:hover {
       color: var(--text-main);
@@ -155,12 +199,13 @@ nav {
 
   & .card-title {
     margin: 0 0 0.5rem;
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
   }
 
   & .card-author {
     margin: 0;
     color: var(--text-muted);
+    font-size: var(--text-sm);
   }
 
   & .card-price {
@@ -198,7 +243,7 @@ h2 + .card {
   border-radius: 999px;
   background-color: var(--brand);
   color: var(--bg-surface);
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
