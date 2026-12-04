@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Trastienda · Ficha del libro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="book-detail">
+
+  <header>
+    <a href="index.html" class="back-link" aria-label="Volver al inicio">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <line x1="20" y1="12" x2="4" y2="12"/>
+        <polyline points="10 6 4 12 10 18"/>
+      </svg>
+    </a>
+    <span class="marca">La Trastienda</span>
+  </header>
+
+  <main>
+    <h1>El jardín de cristal</h1>
+
+    <div class="book-cover-wrap">
+      <img class="card-cover" src="img/portada-pendiente.svg" alt="">
+      <span class="badge badge--featured">Más vendido</span>
+    </div>
+
+    <p class="book-author">Marta Ruiz · Novela</p>
+    <p class="book-price">12,90 €</p>
+    <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+    <section class="book-synopsis" aria-labelledby="sinopsis">
+      <h2 id="sinopsis">Sinopsis</h2>
+      <p>Sinopsis pendiente de redactar.</p>
+      <p>Segundo párrafo pendiente.</p>
+
+      <h3>Ficha técnica</h3>
+      <ul class="book-specs">
+        <li>ISBN: pendiente</li>
+        <li>Páginas: pendiente</li>
+        <li>Editorial: pendiente</li>
+        <li>Encuadernación: pendiente</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Libro añadido</h2>
+    <p>El libro se ha añadido a tu cesta.</p>
+    <p><a href="carrito.html">Ir a la cesta</a></p>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
+
+</body>
+</html>

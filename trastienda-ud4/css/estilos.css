@@ -312,22 +312,32 @@ nav[aria-label="Secciones de la app"] {
     font-weight: 700;
   }
 
-  & .btn-comprar {
-    display: inline-block;
-    min-height: 2.75rem; /* 44px con raíz de 16px: área táctil mínima */
-    padding: 0.5rem 1rem;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: var(--brand);
-    color: var(--bg-surface);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
+}
 
-    &:hover {
-      background-color: var(--brand-hover);
-    }
-  }
+/* Título enlazado a la ficha: hereda el color del texto */
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Botones de compra: comparten reglas (tarjetas y ficha) */
+.btn-comprar,
+.btn-primary {
+  display: inline-block;
+  min-height: 2.75rem; /* 44px con raíz de 16px: área táctil mínima */
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--brand);
+  color: var(--bg-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-comprar:hover,
+.btn-primary:hover {
+  background-color: var(--brand-hover);
 }
 
 /* Portadas: 2:3 como un libro, recortadas desde arriba */
@@ -344,6 +354,88 @@ nav[aria-label="Secciones de la app"] {
 /* Primera tarjeta de cada sección (h2 + .card) */
 h2 + .card {
   border-color: var(--brand);
+}
+
+/* Ficha de libro (detalle.html) */
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-block-end: 1rem;
+}
+
+.book-detail .card-cover {
+  width: 200px;
+}
+
+.book-author {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.book-price {
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+}
+
+.back-link:hover {
+  background-color: var(--bg-hover);
+}
+
+/* ---------- Pseudoelementos ---------- */
+/* Línea de acento bajo los títulos de sección */
+section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-block-start: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+}
+
+/* Punto delante del texto del badge destacado */
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.375rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  vertical-align: middle;
+}
+
+/* Capitular de la sinopsis */
+.book-synopsis > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--brand);
+  float: left;
+  line-height: 0.9;
+  margin-inline-end: 0.25rem;
+}
+
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
 }
 
 /* ---------- Badges ---------- */
@@ -365,7 +457,8 @@ h2 + .card {
 }
 
 /* Badge dentro de la tarjeta: flotando sobre la portada */
-.card .badge {
+.card .badge,
+.book-cover-wrap .badge {
   position: absolute;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
