@@ -1,12 +1,46 @@
-/* La Trastienda · Fases 1 y 2: estilos base, selectores, tarjetas y badges */
+/* La Trastienda · Fases 1, 2 y 4: tokens, estilos base, selectores, anidamiento, tarjetas y badges */
 
+/* ---------- Tokens ---------- */
 :root {
-  --color-texto: #1f1b16;
-  --color-fondo: #faf7f2;
-  --color-acento: #7a3e1d;
-  --color-borde: #d9cfc2;
+  /* Escala primaria (marrón cálido) */
+  --color-primary-50: #fdf4ee;
+  --color-primary-100: #fbe6d8;
+  --color-primary-200: #f5c9ae;
+  --color-primary-300: #eda57c;
+  --color-primary-400: #e07f4f;
+  --color-primary-500: #c9622f;
+  --color-primary-600: #a94d22;
+  --color-primary-700: #8a3d1c;
+  --color-primary-800: #6e3118;
+  --color-primary-900: #4f2412;
+
+  /* Escala neutra (gris cálido) */
+  --color-neutral-50: #faf7f2;
+  --color-neutral-100: #f3eee6;
+  --color-neutral-200: #e7dfd3;
+  --color-neutral-300: #d9cfc2;
+  --color-neutral-400: #b5aa9b;
+  --color-neutral-500: #8c8275;
+  --color-neutral-600: #6b645c;
+  --color-neutral-700: #524c45;
+  --color-neutral-800: #3a352f;
+  --color-neutral-900: #1f1b16;
+
+  /* Acento especial en oklch() (badge «Oferta») */
+  --color-accent-oklch: oklch(45% 0.12 45);
+
+  /* Mapeo semántico: los componentes solo usan estas variables */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: #ffffff;
+  --bg-hover: var(--color-neutral-100);
+  --text-main: var(--color-neutral-900);   /* 16,0:1 sobre --bg-page */
+  --text-muted: var(--color-neutral-600);  /* 5,5:1 sobre --bg-page, 5,8:1 sobre --bg-surface */
+  --border-subtle: var(--color-neutral-500); /* 3,8:1 sobre --bg-surface, 3,5:1 sobre --bg-page */
+  --brand: var(--color-primary-700);       /* 7,6:1 sobre --bg-surface */
+  --brand-hover: var(--color-primary-800);
 }
 
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -18,8 +52,8 @@ body {
   font-family: "Inter", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--color-texto);
-  background-color: var(--color-fondo);
+  color: var(--text-main);
+  background-color: var(--bg-page);
 }
 
 header {
@@ -27,13 +61,13 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 header .marca {
   font-weight: 700;
   font-size: 1.125rem;
-  color: var(--color-texto);
+  color: var(--text-main);
   text-decoration: none;
 }
 
@@ -49,19 +83,19 @@ button[aria-label] {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--border-subtle);
   border-radius: 0.5rem;
   background: transparent;
-  color: var(--color-texto);
+  color: var(--text-main);
   cursor: pointer;
 }
 
 button[aria-label]:hover {
-  background-color: #efe7dc;
+  background-color: var(--bg-hover);
 }
 
 a {
-  color: var(--color-acento);
+  color: var(--brand);
   text-underline-offset: 0.2em;
 }
 
@@ -71,76 +105,99 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--color-acento);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
-/* Barra inferior (nav) */
-nav ul {
-  display: flex;
-  justify-content: space-around;
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--color-borde);
+/* ---------- Barra inferior (anidamiento nativo) ---------- */
+nav {
+  & ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+  }
+
+  & a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text-main);
+    }
+
+    /* Pestaña activa: controlada solo con aria-current */
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
+
+      &:hover {
+        color: var(--brand);
+      }
+    }
+  }
 }
 
-nav a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.375rem;
-  text-decoration: none;
-}
-
-/* Pestaña activa: se controla solo con aria-current, sin cambiar el CSS entre páginas */
-nav a[aria-current="page"] {
-  color: var(--color-acento);
-  font-weight: 700;
-}
-
-/* Resto de enlaces: gris, con hover y foco visibles */
-nav a:not([aria-current="page"]) {
-  color: #6b645c;
-}
-
-nav a:not([aria-current="page"]):hover,
-nav a:not([aria-current="page"]):focus-visible {
-  color: var(--color-texto);
-}
-
-/* Tarjetas */
+/* ---------- Tarjetas (anidamiento en .card) ---------- */
 .card {
   padding: 1rem;
   margin-bottom: 1rem;
-  border: 1px solid #d9cfc2;
+  border: 1px solid var(--border-subtle);
   border-radius: 0.75rem;
-  background-color: #ffffff;
-}
+  background-color: var(--bg-surface);
+  color: var(--text-main);
 
-.card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.125rem;
-}
+  & .card-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+  }
 
-.card p {
-  margin: 0;
-  color: #5c5650;
+  & .card-author {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  & .card-price {
+    margin: 0.25rem 0 0.75rem;
+    font-weight: 700;
+  }
+
+  & .btn-comprar {
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--brand);
+    color: var(--bg-surface);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--brand-hover);
+    }
+  }
 }
 
 /* Primera tarjeta de cada sección (h2 + .card) */
 h2 + .card {
-  border-color: #7a3e1d;
-  background-color: #fff5ec;
+  border-color: var(--brand);
 }
 
-/* Badges: los vacíos no se muestran */
+/* ---------- Badges ---------- */
+/* Los vacíos no se muestran */
 .badge {
   display: inline-block;
   margin-bottom: 0.5rem;
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  background-color: #7a3e1d;
-  color: #ffffff;
+  background-color: var(--brand);
+  color: var(--bg-surface);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -149,7 +206,12 @@ h2 + .card {
   display: none;
 }
 
+/* Badge «Oferta» con el acento definido en :root */
+.badge-oferta {
+  background-color: var(--color-accent-oklch);
+}
+
 /* Tarjetas con badge visible */
 article:has(.badge:not(:empty)) {
-  box-shadow: 0 0 0 2px #7a3e1d;
+  box-shadow: 0 0 0 2px var(--brand);
 }
