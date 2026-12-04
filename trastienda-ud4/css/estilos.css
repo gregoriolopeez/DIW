@@ -59,6 +59,13 @@
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
+
+  /* Radios y sombras (sesión 7) */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgb(31 27 22 / 0.08);
+  --shadow-md: 0 4px 12px rgb(31 27 22 / 0.12);
+  --shadow-lg: 0 8px 24px rgb(31 27 22 / 0.16);
 }
 
 /* ---------- Base ---------- */
@@ -96,6 +103,15 @@ h3 {
   font-size: var(--text-lg);
 }
 
+/* Medios fluidos: no desbordan el contenedor. .icon tiene más especificidad y lo anula. */
+img,
+picture,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 main {
   min-height: 100dvh;
 }
@@ -131,9 +147,9 @@ button[aria-label] {
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-main);
   cursor: pointer;
@@ -141,6 +157,20 @@ button[aria-label] {
 
 button[aria-label]:hover {
   background-color: var(--bg-hover);
+  color: var(--brand);
+}
+
+button[aria-label]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Iconos SVG en línea: anchos fijos y color heredado con currentColor */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
 }
 
 a {
@@ -199,9 +229,15 @@ nav {
   padding: 1rem;
   margin-block-end: 1rem;
   border: 1px solid var(--border-soft);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
   background-color: var(--bg-surface);
   color: var(--text-main);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
 
   & .card-title {
     margin: 0 0 0.5rem;
@@ -224,7 +260,7 @@ nav {
     min-height: 2.75rem; /* 44px con raíz de 16px: área táctil mínima */
     padding: 0.5rem 1rem;
     border: 0;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     background-color: var(--brand);
     color: var(--bg-surface);
     font: inherit;
@@ -237,6 +273,17 @@ nav {
   }
 }
 
+/* Portadas: 2:3 como un libro, recortadas desde arriba */
+.card-cover,
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+
 /* Primera tarjeta de cada sección (h2 + .card) */
 h2 + .card {
   border-color: var(--brand);
@@ -246,10 +293,11 @@ h2 + .card {
 /* Los vacíos no se muestran */
 .badge {
   display: inline-block;
-  margin-bottom: 0.5rem;
+  margin-block: 0.5rem;
   padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background-color: var(--brand);
+  border-radius: 9999px;
+  /* Degradado: el color más claro (primary-600) da 5,6:1 con texto blanco */
+  background: linear-gradient(90deg, var(--color-primary-700), var(--color-primary-600));
   color: var(--bg-surface);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -261,10 +309,14 @@ h2 + .card {
 
 /* Badge «Oferta» con el acento definido en :root */
 .badge-oferta {
-  background-color: var(--color-accent-oklch);
+  background: linear-gradient(90deg, var(--color-accent-oklch), var(--color-primary-800));
 }
 
-/* Tarjetas con badge visible */
+/* Tarjetas con badge visible: anillo de marca + sombra */
 article:has(.badge:not(:empty)) {
-  box-shadow: 0 0 0 2px var(--brand);
+  box-shadow: 0 0 0 2px var(--brand), var(--shadow-sm);
+}
+
+article:has(.badge:not(:empty)):hover {
+  box-shadow: 0 0 0 2px var(--brand), var(--shadow-md);
 }
