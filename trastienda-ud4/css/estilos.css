@@ -1,0 +1,72 @@
+/* La Trastienda · Fase 1: estilos base */
+
+:root {
+  --color-texto: #1f1b16;
+  --color-fondo: #faf7f2;
+  --color-acento: #7a3e1d;
+  --color-borde: #d9cfc2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+header .marca {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+header .acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-acento);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}

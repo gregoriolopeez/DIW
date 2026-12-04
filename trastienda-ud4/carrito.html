@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Trastienda · Mi cesta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">La Trastienda</a>
+    <div class="acciones">
+      <button type="button" aria-label="Buscar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Menú">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Mi cesta · 2 artículos</h1>
+
+    <ul class="lista-cesta">
+      <li class="item">
+        <h2>El jardín de cristal</h2>
+        <p>Marta Ruiz · 12,90 €</p>
+        <div class="cantidad">
+          <button type="button" aria-label="Reducir cantidad">−</button>
+          <span>1</span>
+          <button type="button" aria-label="Aumentar cantidad">+</button>
+        </div>
+      </li>
+      <li class="item">
+        <h2>Mapas del silencio</h2>
+        <p>Javier Ocaña · 9,50 €</p>
+        <div class="cantidad">
+          <button type="button" aria-label="Reducir cantidad">−</button>
+          <span>1</span>
+          <button type="button" aria-label="Aumentar cantidad">+</button>
+        </div>
+      </li>
+    </ul>
+
+    <section class="resumen" aria-labelledby="resumen">
+      <h2 id="resumen">Resumen</h2>
+      <dl>
+        <div>
+          <dt>Subtotal</dt>
+          <dd>22,40 €</dd>
+        </div>
+        <div>
+          <dt>Envío</dt>
+          <dd>Gratis</dd>
+        </div>
+        <div>
+          <dt>Total</dt>
+          <dd>22,40 €</dd>
+        </div>
+      </dl>
+      <button type="button" class="tramitar">Tramitar pedido</button>
+    </section>
+  </main>
+
+  <nav aria-label="Secciones de la app">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="#">Explorar</a></li>
+      <li><a href="carrito.html" aria-current="page">Cesta</a></li>
+      <li><a href="#">Perfil</a></li>
+    </ul>
+  </nav>
+
+</body>
+</html>
