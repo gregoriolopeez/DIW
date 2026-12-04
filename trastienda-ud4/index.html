@@ -20,7 +20,7 @@
           <line x1="16.5" y1="16.5" x2="21" y2="21"/>
         </svg>
       </button>
-      <button type="button" aria-label="Menú">
+      <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
           <line x1="4" y1="7" x2="20" y2="7"/>
           <line x1="4" y1="12" x2="20" y2="12"/>
@@ -70,20 +70,20 @@
         <h3 class="card-title">Las llaves de la estación</h3>
         <p class="card-author">Lucía Navarro · Misterio</p>
         <p class="card-price">8,75 €</p>
-        <button type="button" class="btn-comprar">Comprar</button>
+        <button type="button" class="btn-comprar" commandfor="modal-cesta" command="show-modal">Comprar</button>
       </article>
       <article class="card">
         <h3 class="card-title">Diario de un ebanista</h3>
         <p class="card-author">Andrés Molina · Memorias</p>
         <p class="card-price">10,40 €</p>
-        <button type="button" class="btn-comprar">Comprar</button>
+        <button type="button" class="btn-comprar" commandfor="modal-cesta" command="show-modal">Comprar</button>
       </article>
       <article class="card">
         <h3 class="card-title">Canciones para el invierno</h3>
         <span class="badge badge-oferta">Oferta</span>
         <p class="card-author">Carmen Ortega · Poesía</p>
         <p class="card-price">7,60 €</p>
-        <button type="button" class="btn-comprar">Comprar</button>
+        <button type="button" class="btn-comprar" commandfor="modal-cesta" command="show-modal">Comprar</button>
       </article>
     </section>
   </main>
@@ -96,6 +96,30 @@
       <li><a href="#">Perfil</a></li>
     </ul>
   </nav>
+
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Libro añadido</h2>
+    <p>El libro se ha añadido a tu cesta.</p>
+    <p><a href="carrito.html">Ir a la cesta</a></p>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 
 </body>
 </html>

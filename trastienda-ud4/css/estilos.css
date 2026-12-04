@@ -66,6 +66,12 @@
   --shadow-sm: 0 1px 2px rgb(31 27 22 / 0.08);
   --shadow-md: 0 4px 12px rgb(31 27 22 / 0.12);
   --shadow-lg: 0 8px 24px rgb(31 27 22 / 0.16);
+
+  /* Capas (sesión 8) */
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
 /* ---------- Base ---------- */
@@ -114,6 +120,7 @@ svg {
 
 main {
   min-height: 100dvh;
+  padding-block-end: 5rem; /* Espacio para que la barra fija no tape la última tarjeta */
 }
 
 /* Párrafos explicativos */
@@ -122,11 +129,15 @@ main > p {
 }
 
 header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
 }
 
 header .marca {
@@ -163,6 +174,40 @@ button[aria-label]:hover {
 button[aria-label]:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+/* ---------- Menú lateral (popover) y modal (dialog) ---------- */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  width: min(75vw, 295px);
+  height: 100dvh;
+  padding: 1rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+}
+
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
 }
 
 /* Iconos SVG en línea: anchos fijos y color heredado con currentColor */
@@ -224,10 +269,22 @@ nav {
   }
 }
 
+/* Barra inferior fija, centrada a 393px */
+nav[aria-label="Secciones de la app"] {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  max-width: 393px;
+  margin-inline: auto;
+  z-index: var(--z-sticky);
+}
+
 /* ---------- Tarjetas (anidamiento en .card) ---------- */
 .card {
   padding: 1rem;
   margin-block-end: 1rem;
+  position: relative;
+  isolation: isolate;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -305,6 +362,14 @@ h2 + .card {
 
 .badge:empty {
   display: none;
+}
+
+/* Badge dentro de la tarjeta: flotando sobre la portada */
+.card .badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
 }
 
 /* Badge «Oferta» con el acento definido en :root */
