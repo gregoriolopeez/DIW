@@ -1,5 +1,12 @@
 /* La Trastienda · Fases 1, 2, 4 y 5: tokens, tipografía, estilos base, selectores, anidamiento, tarjetas y badges */
 
+/* ---------- Reset (modelo de caja) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   /* Escala primaria (marrón cálido) */
@@ -36,6 +43,7 @@
   --text-main: var(--color-neutral-900);   /* 16,0:1 sobre --bg-page */
   --text-muted: var(--color-neutral-600);  /* 5,5:1 sobre --bg-page, 5,8:1 sobre --bg-surface */
   --border-subtle: var(--color-neutral-500); /* 3,8:1 sobre --bg-surface, 3,5:1 sobre --bg-page */
+  --border-soft: var(--color-neutral-200);  /* Borde decorativo suave de tarjetas */
   --brand: var(--color-primary-700);       /* 7,6:1 sobre --bg-surface */
   --brand-hover: var(--color-primary-800);
 
@@ -54,14 +62,12 @@
 }
 
 /* ---------- Base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
+/* Contenedor móvil: 393px centrados, con 1rem de padding lateral */
 body {
   margin: 0;
+  margin-inline: auto;
+  max-width: 393px;
+  padding-inline: 1rem;
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -191,8 +197,8 @@ nav {
 /* ---------- Tarjetas (anidamiento en .card) ---------- */
 .card {
   padding: 1rem;
-  margin-bottom: 1rem;
-  border: 1px solid var(--border-subtle);
+  margin-block-end: 1rem;
+  border: 1px solid var(--border-soft);
   border-radius: 0.75rem;
   background-color: var(--bg-surface);
   color: var(--text-main);
@@ -214,6 +220,8 @@ nav {
   }
 
   & .btn-comprar {
+    display: inline-block;
+    min-height: 2.75rem; /* 44px con raíz de 16px: área táctil mínima */
     padding: 0.5rem 1rem;
     border: 0;
     border-radius: 0.5rem;
