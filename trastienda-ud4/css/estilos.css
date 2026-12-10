@@ -75,9 +75,9 @@
   /* Radios y sombras (sesión 7) */
   --radius-md: 8px;
   --radius-lg: 12px;
-  --shadow-sm: 0 1px 2px rgb(60 75 82 / 0.08);
-  --shadow-md: 0 4px 12px rgb(60 75 82 / 0.12);
-  --shadow-lg: 0 8px 24px rgb(60 75 82 / 0.16);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
   /* Capas (sesión 8) */
   --z-sticky: 20;
@@ -336,8 +336,8 @@ nav[aria-label="Secciones de la app"] {
   text-decoration: none;
 }
 
-/* Botones de compra: comparten reglas (tarjetas y ficha) */
-.btn-comprar,
+/* Botones «Añadir a la cesta»: comparten reglas (tarjetas y ficha) */
+.card button,
 .btn-primary {
   display: inline-block;
   min-height: 2.75rem; /* 44px con raíz de 16px: área táctil mínima */
@@ -349,11 +349,10 @@ nav[aria-label="Secciones de la app"] {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-}
 
-.btn-comprar:hover,
-.btn-primary:hover {
-  background-color: var(--brand-hover);
+  &:hover {
+    background-color: var(--brand-hover);
+  }
 }
 
 /* Portadas: 2:3 como un libro, recortadas desde arriba */
@@ -489,9 +488,9 @@ section > h2::after {
 
 /* Tarjetas con badge visible: anillo de marca + sombra */
 article:has(.badge:not(:empty)) {
-  box-shadow: 0 0 0 2px var(--brand), var(--shadow-sm);
+  border-color: var(--brand);
 }
 
 article:has(.badge:not(:empty)):hover {
-  box-shadow: 0 0 0 2px var(--brand), var(--shadow-md);
+  border-color: var(--brand);
 }
