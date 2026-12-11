@@ -36,10 +36,10 @@
   /* Escala neutra (Figma) */
   --color-neutral-50: #f7f8f9;
   --color-neutral-100: #eff2f3;
-  --color-neutral-200: #ffbfa1; /* Revisar: en Figma aparece el hex de secondary-200 */
+  --color-neutral-200: #E7EBED; 
   --color-neutral-300: #dee4e7;
   --color-neutral-400: #d6dee1;
-  --color-neutral-500: #ff6b2c; /* Revisar: en Figma aparece el hex de secondary-500 */
+  --color-neutral-500: #CED7DB; 
   --color-neutral-600: #a5b6bd;
   --color-neutral-700: #7c949f;
   --color-neutral-800: #5a717a;
