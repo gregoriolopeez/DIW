@@ -1,13 +1,17 @@
 /* La Trastienda · Fases 1, 2, 4 y 5: tokens, tipografía, estilos base, selectores, anidamiento, tarjetas y badges */
 
-/* ---------- Reset (modelo de caja) ---------- */
+/* ==========================================
+   0. RESET DE CAJA
+   ========================================== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* ---------- Tokens ---------- */
+/* ==========================================
+   1. TOKENS Y VARIABLES
+   ========================================== */
 :root {
   /* Escala primaria (Figma) */
   --color-primary-50: #d5f3ff;
@@ -86,7 +90,9 @@
   --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
-/* ---------- Base ---------- */
+/* ==========================================
+   2. ESTILOS BASE Y TIPOGRAFÍA
+   ========================================== */
 /* Contenedor móvil: 393px centrados, con 1rem de padding lateral */
 body {
   margin: 0;
@@ -140,7 +146,9 @@ main > p {
   max-width: 65ch;
 }
 
-/* ---------- Cabecera fija (header) ---------- */
+/* ==========================================
+   3. CABECERA FIJA (HEADER)
+   ========================================== */
 /* Barra superior fija al hacer scroll */
 header {
   position: sticky;
@@ -202,7 +210,9 @@ button[aria-label]:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Menú lateral (popover) y modal (dialog) ---------- */
+/* ==========================================
+   4. MENÚ LATERAL (POPOVER) Y MODAL (DIALOG)
+   ========================================== */
 /* Panel lateral deslizable fijado a la izquierda */
 .drawer {
   position: fixed;
@@ -238,7 +248,9 @@ button[aria-label]:focus-visible {
   }
 }
 
-/* ---------- Enlaces e iconos ---------- */
+/* ==========================================
+   5. ENLACES E ICONOS
+   ========================================== */
 /* Iconos SVG en línea: anchos fijos y color heredado con currentColor */
 .icon {
   display: inline-block;
@@ -265,7 +277,9 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Barra inferior (anidamiento nativo) ---------- */
+/* ==========================================
+   6. BARRA DE NAVEGACIÓN INFERIOR
+   ========================================== */
 nav {
   & ul {
     list-style: none;
@@ -310,7 +324,9 @@ nav[aria-label="Secciones de la app"] {
   z-index: var(--z-sticky);
 }
 
-/* ---------- Tarjetas (anidamiento en .card) ---------- */
+/* ==========================================
+   7. TARJETAS Y FICHA DE LIBRO
+   ========================================== */
 .card {
   padding: 1rem;
   margin-block-end: 1rem;
@@ -432,7 +448,9 @@ h2 + .card {
   background-color: var(--bg-hover);
 }
 
-/* ---------- Pseudoelementos ---------- */
+/* ==========================================
+   8. PSEUDOELEMENTOS
+   ========================================== */
 /* Línea de acento bajo los títulos de sección */
 section > h2::after {
   content: "";
@@ -478,7 +496,9 @@ section > h2::after {
   color: var(--text-main);
 }
 
-/* ---------- Badges ---------- */
+/* ==========================================
+   9. BADGES Y ESTADOS DE TARJETA
+   ========================================== */
 /* Etiqueta tipo píldora con degradado de marca */
 .badge {
   display: inline-block;
